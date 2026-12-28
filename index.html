@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<title>Quem de Nós?</title>
+<meta name="description" content="Jogo de festa na TV: sai uma pergunta sobre alguém do grupo, todo mundo vota em segredo pelo celular e a TV mostra só quem foi mais votado.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){var t=null;try{t=localStorage.getItem('quem-de-nos-tema')}catch(e){}if(t!=='claro'&&t!=='escuro')t=matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro';document.documentElement.setAttribute('data-tema',t)})()</script>
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/tv.css">
+</head>
+<body>
+<div id="palco">
+<section class="tela" id="sala">
+  <div class="meio">
+    <div><div id="qr"><p>Abrindo a sala...</p></div>
+      <div id="entrar" hidden>Aponte a câmera do celular para entrar.<br>Código: <b class="gordo" id="codigo"></b><small id="endereco"></small></div></div>
+    <div><h1>Quem de Nós?</h1><p id="quemEsta" role="status"></p><ul id="nomes"></ul>
+      <div class="botoes"><button type="button" class="forte" id="comeca">Começar</button><button type="button" data-abre="regras">Regras</button><button type="button" data-abre="tamanho">Tamanho da tela</button><button type="button" data-abre="som">Som</button><button type="button" data-abre="como">Como se joga</button><button type="button" class="tema"></button></div></div>
+  </div>
+  <footer><span><button type="button" class="tito">Mais jogos no Tito Games</button> <versao-tito jogo="quem-de-nos"></versao-tito></span><span id="semSom">Aperte OK ou clique para ligar o som</span></footer>
+</section>
+<section class="tela" id="pergunta" hidden>
+  <header><span class="numero"></span><span id="relogio" class="gordo" aria-hidden="true"></span><button type="button" data-abre="pausa">Menu</button></header>
+  <div class="meio"><h2></h2>
+    <div id="urna"><svg viewBox="0 0 150 82" aria-hidden="true"><path fill="var(--urna)" d="M8 16h134v60a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z"/><path fill="var(--urna2)" d="M0 6a6 6 0 0 1 6-6h138a6 6 0 0 1 6 6v12H0z"/><rect x="48" y="4" width="54" height="7" rx="3.5" fill="#2a0417"/><text x="75" y="63" text-anchor="middle" fill="#fff" font-family="Bagel,Arial Black" font-size="34">?</text></svg></div>
+    <p id="conta" role="status"></p></div>
+</section>
+<section class="tela" id="revela" hidden>
+  <div id="picado" aria-hidden="true"></div>
+  <header><span class="numero"></span><button type="button" data-abre="pausa">Menu</button></header>
+  <div class="meio"><h2></h2><p id="rotulo"></p><div id="deu" role="status"></div><div class="botoes"><button type="button" class="forte" id="proxima"></button></div></div>
+</section>
+<section class="tela" id="fim" hidden>
+  <div class="meio"><h2>Ranking das mais votadas</h2><div class="podio"><div id="campea"></div><ol id="lista"></ol></div>
+  <div class="botoes"><button type="button" class="forte" id="denovo">Jogar de novo</button><button type="button" id="voltaSala">Voltar para a sala</button><button type="button" data-abre="tamanho">Tamanho da tela</button><button type="button" class="tito">Mais jogos no Tito Games</button></div></div>
+</section>
+</div>
+
+<div id="veu" hidden>
+<section class="painel" id="p-tamanho" role="dialog" aria-label="Tamanho da tela" hidden><h2>Tamanho da tela</h2><div class="passos" data-grupo="tela"></div><p class="amostra">Quem se atrasaria no casamento de <mark>Bia</mark>?</p><p>A TV corta os cantos? Aumente o espaço nas bordas.</p><div class="botoes"><button type="button" class="forte volta">Pronto</button><button type="button" id="padrao">Voltar ao padrão</button><span data-tito></span></div></section>
+<section class="painel" id="p-regras" role="dialog" aria-label="Regras" hidden><h2>Regras</h2><div class="passos" data-grupo="regras"></div><div class="botoes"><button type="button" class="forte volta">Pronto</button><span data-tito></span></div></section>
+<section class="painel" id="p-som" role="dialog" aria-label="Som" hidden><h2>Som</h2>
+  <div class="som" data-canal="efeitos"><label for="v-efeitos">Efeitos</label><input id="v-efeitos" type="range" min="0" max="100" step="5"><output></output><button type="button"></button></div>
+  <div class="som" data-canal="musica"><label for="v-musica">Música</label><input id="v-musica" type="range" min="0" max="100" step="5"><output></output><button type="button"></button></div>
+  <div class="botoes"><button type="button" class="forte volta">Pronto</button><button type="button" id="mudo"></button><span data-tito></span></div></section>
+<section class="painel" id="p-como" role="dialog" aria-label="Como se joga" hidden><h2>Como se joga</h2><ol id="como"><li><b>1</b>Cada pessoa aponta a câmera para o QR code e escreve o nome.</li><li><b>2</b>A TV sorteia uma pessoa do grupo e uma pergunta sobre ela.</li><li><b>3</b>Todo mundo vota no celular, em segredo. Quem é o assunto também vota.</li><li><b>4</b>A TV mostra só quem foi mais votado. Nunca mostra quem votou nem quantos votos deu.</li><li><b>5</b>No final sai o ranking das mais votadas.</li></ol><p>A primeira pessoa a entrar comanda pelo celular: começa, passa de pergunta e ajusta a TV.</p><div class="botoes"><button type="button" class="forte volta">Pronto</button><span data-tito></span></div></section>
+<section class="painel" id="p-pausa" role="dialog" aria-label="Pausa" hidden><h2>Pausa</h2><div class="colunas"><button type="button" class="forte volta">Continuar</button><button type="button" id="pula">Pular esta pergunta</button><button type="button" data-abre="tamanho">Tamanho da tela</button><button type="button" data-abre="som">Som</button><button type="button" data-abre="como">Como se joga</button><button type="button" class="tema"></button><button type="button" id="acaba">Terminar e ver o ranking</button><button type="button" id="sai">Sair para a sala</button><span class="colunas" data-tito></span></div></section>
+<section class="painel" id="irTito" role="alertdialog" aria-labelledby="irTitoT" hidden><h2 id="irTitoT">Ir para o Tito Games?</h2><p>A sala vai fechar e os celulares vão sair do jogo.</p><div class="botoes"><button type="button" class="forte volta">Continuar jogando</button><button type="button" id="titoVai">Ir para o Tito Games</button></div></section>
+<section class="painel" id="p-celular" role="dialog" aria-label="Aberto no celular" hidden><h2>Este jogo abre na TV</h2><p>Abra este endereço na TV ou no computador. O celular entra pelo QR code que aparece lá.</p><div class="botoes"><button type="button" class="forte" id="temCodigo">Entrar com o código</button><button type="button" class="volta">Usar este aparelho como TV</button></div></section>
+</div>
+<script src="js/perguntas.js"></script><script src="js/regras.js"></script><script src="js/rede.js"></script><script src="js/som.js"></script><script src="js/tv.js"></script>
+<script async src="https://enosgomes.github.io/tito-games/js/versao.js"></script>
+</body>
+</html>

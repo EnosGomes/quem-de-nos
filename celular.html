@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<title>Votar | Quem de Nós?</title>
+<meta name="description" content="O celular entra no jogo Quem de Nós? pelo QR code da TV: escreva seu nome e vote em segredo.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.setAttribute('data-tema','escuro')</script>
+<link rel="stylesheet" href="css/base.css">
+<style>
+body{min-height:100vh;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+main{min-height:100vh;min-height:100dvh;max-width:32rem;margin:auto;padding:calc(1rem + env(safe-area-inset-top)) 1rem calc(1rem + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.alto{display:flex;justify-content:space-between;font-weight:800;margin-bottom:1.2rem}
+h1{font-size:1.75rem;line-height:1.12;margin-bottom:1.1rem}h1.grande{font-size:3rem;margin:auto 0 .8rem}p{font-size:1.1rem}
+.fim{margin-top:auto;padding-top:1.2rem;display:grid;grid-gap:.6rem}.fim button{min-height:3.4rem}
+label{font-weight:800;display:block;margin-bottom:.4rem}
+input{width:100%;font:800 1.5rem/1.2 Onest,Arial,sans-serif;padding:.8rem;border:0;border-radius:.6rem;background:var(--papel);color:var(--tinta)}
+#erro{font-weight:800;margin:.7rem 0 0}
+#opcoes{display:grid;grid-template-columns:1fr 1fr;grid-gap:.6rem;touch-action:manipulation}
+#opcoes button{background:var(--papel);color:var(--tinta);min-height:4rem;font-size:1.15rem;overflow-wrap:anywhere;padding:.5rem}
+#opcoes button[aria-pressed=true]{background:var(--marca);color:var(--marcaTxt);box-shadow:inset 0 0 0 .25rem var(--tinta)}
+#opcoes.poucas{grid-template-columns:1fr}
+.fim.gruda{position:-webkit-sticky;position:sticky;bottom:0;background:var(--fundo);padding-bottom:.6rem}
+.passo{grid-template-columns:1fr auto auto auto}.passo output{min-width:5.6rem}
+@media(max-width:350px){.passo output{min-width:4.6rem}.passo button{width:2.75rem}}
+</style>
+</head>
+<body><main id="m"></main>
+<script src="js/regras.js"></script><script src="js/rede.js"></script><script src="js/celular.js"></script>
+</body>
+</html>
