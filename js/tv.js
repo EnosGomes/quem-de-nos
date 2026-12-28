@@ -220,7 +220,7 @@
       c.className = topo.length > 2 ? 'varios' : ''; topo.slice(0, 6).forEach(function (p) { c.appendChild(novo('span', p.nome, 'bilhete')); });
       if (topo.length === 1) { c.appendChild(novo('h3', 'O grupo escolheu ' + topo[0].nome + ' em')); var u = novo('ul'); REGRAS.embaralha(dona(topo[0].n).venceu).slice(0, 3).forEach(function (q) { u.appendChild(novo('li', q)); }); c.appendChild(u); }
       else c.appendChild(novo('h3', 'Empate no primeiro lugar'));
-    } else c.appendChild(novo('h3', 'Ninguém foi escolhido desta vez.'));
+    } else c.appendChild(novo('h3', 'Nenhuma foi escolhida desta vez.'));
     o.className = l.length > 7 ? 'muitos' : '';
     l.forEach(function (p) { var i = novo('li'); i.appendChild(novo('span', p.lugar)); i.appendChild(novo('span', p.nome)); i.appendChild(novo('span', p.vezes === 1 ? '1 vez' : p.vezes + ' vezes')); o.appendChild(i); });
     mostra('fim'); SOM.clima('fim'); SOM.fx.fim(); $('denovo').focus(); avisaTodos();

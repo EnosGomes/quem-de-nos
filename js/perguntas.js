@@ -99,7 +99,7 @@ PICANTES: [
 'Quem sumiria da festa de {x} com alguém que acabou de conhecer?',
 'Quem usaria a roupa mais ousada na festa de {x}?',
 'Quem mandaria a foto errada no grupo da família de {x}?',
-'Quem seria a pior influência em uma viagem de solteiros com {x}?',
+'Quem seria a pior influência na despedida de solteira de {x}?',
 'Quem casaria com {x} em Las Vegas por brincadeira?',
 'Quem ficaria com ciúme da nova amizade de {x}?',
 'Quem fala de {x} pelas costas, mas só com carinho?',
